@@ -1,7 +1,19 @@
+import { useRouter } from 'expo-router';
+import { useAuth } from '../../context/AuthContext'; // Importe o hook
 import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function PerfilScreen() {
+  const { logout } = useAuth(); // Extraia a função logout
+
+async function onSairPress() {
+        try {
+            await logout(); // Limpa o storage e manda para o Login
+        } catch (error) {
+            console.error("Erro ao deslogar", error);
+        }
+    }
+
   return (
     <SafeAreaView style={styles.container}>
       <View>
@@ -24,7 +36,7 @@ export default function PerfilScreen() {
 
       <View style={styles.footer}>
         <TouchableOpacity style={styles.botaoSair}>
-          <Text style={styles.botaoTexto}>Sair</Text>
+          <Text style={styles.botaoTexto} onPress={onSairPress}>Sair</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>

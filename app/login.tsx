@@ -1,13 +1,20 @@
 import { Ionicons } from "@expo/vector-icons";
+import { useAuth } from '../context/AuthContext';
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 
 export default function LoginScreen() {
+    const { login } = useAuth(); // Extraia a função login
     const router = useRouter();
 
-    function onLoginPress() {
-        router.replace("/(tabs)/home"); // replace = limpa a pilha de telas do app
+    async function onLoginPress() {
+        try {
+            await login(); // Chama a função que salva a sessão
+            // Não precisa de router.replace aqui, o AuthContext faz o redirecionamento!
+        } catch (error) {
+            console.error("Erro ao fazer login", error);
+        }
     }
 
     const [secureText, setSecureText] = useState(true);
@@ -94,21 +101,21 @@ const styles = StyleSheet.create({
     },
 
     botaoLogin: {
-        width: 180,
-        height: 40,
+        width: "100%",
+        height: 50,
         backgroundColor: "#38b000",
         borderRadius: 15,
-        alignItems: "center",
-        alignContent: "center",
-        verticalAlign: "auto",
+        justifyContent: "center", // Centraliza o conteúdo verticalmente
+        alignItems: "center",     // Centraliza o conteúdo horizontalmente
         marginTop: 15
 
     },
 
     botaoText: {
         color: "#FFF",
-        textAlign: "center",
-        textAlignVertical: "center"
+        fontSize: 18,
+        fontWeight: "700",
+        textAlign: "center", // Garante a centralização do texto em si
     }
 
 })
